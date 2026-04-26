@@ -1,16 +1,17 @@
-## Hi there 👋
+# 🚀 KIPIRCAN: Sınıfın Ruhu, Hareketin Gücü!
 
-<!--
-**KipirCan/kipircan** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+**KıpırCan**, akıllı tahtalar üzerinden sınıf içi fiziksel aktiviteyi, göz egzersizlerini ve doğru nefes tekniklerini oyunlaştırarak sunan dijital bir asistandır.
 
-Here are some ideas to get you started:
+## ✨ Temel Özellikler
+- 🏃‍♂️ **Fiziksel Modül:** Yerinde koşu, uzanma gibi kinetik hareketler.
+- 👀 **Göz Egzersizleri:** Ekran yorgunluğunu azaltan odaklanma hareketleri.
+- 🌬️ **Nefes Teknikleri:** Stres yönetimi ve rahatlama çalışmaları.
+- 🎮 **Oyunlaştırma:** Haftalık değişen rehber karakterler, seri (streak) sistemi ve yıldız ödülleri.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## 🛠️ Kullanılan Teknolojiler
+- **Yazılım:** HTML5, CSS3, JavaScript (Vanilla JS)
+- **Yapay Zeka:** Karakter animasyonları ve GIF üretiminde Kling AI kullanılmıştır.
+- **Tasarım:** PWA (Progressive Web App) standartlarına uygun 100vh tasarım dili.
+
+## 🎓 TEKNOFEST Hakkında
+Bu proje, **TEKNOFEST 2026** "İnsanlık Yararına Teknolojiler" kategorisi kapsamında, öğrencilerin dikkat dağınıklığını azaltmak ve okul ortamını daha enerjik hale getirmek amacıyla geliştirilmektedir.
