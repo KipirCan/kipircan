@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>KIPIRCAN - Oyun Rehberi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;900&family=Righteous&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="games-page dark-mode">
+
+    <header class="top-nav">
+        <div class="nav-left">
+            <button class="back-pill-btn" onclick="window.location.href='modules.html'">← GERİ</button>
+        </div>
+        <div class="nav-center">
+            <img src="images/kipircan-logo.png" id="header-logo" alt="Logo">
+        </div>
+        <div class="nav-right">
+            <button class="nav-icon-btn" id="theme-toggle" onclick="toggleTheme()">☀️</button>
+            <button class="nav-icon-btn">📝</button>
+            <button class="nav-icon-btn" onclick="ayarlaraDon()">⚙️</button>
+        </div>
+    </header>
+
+    <div class="full-screen">
+        <div class="setup-box">
+            <h2 class="section-title">OYUN REHBERİ</h2>
+            <p class="sub-title">Sınıf içi fiziksel ve sosyal etkileşimi artıran eğlenceli oyunlar!</p>
+            
+            <div class="module-inner-content">
+                <div class="selection-grid">
+                    <div class="action-card" onclick="startModule('hizli-oyunlar')">
+                        <div class="card-icon">⚡</div>
+                        <h3>HIZLI OYUNLAR</h3>
+                        <p>5-10 dakikalık enerji patlaması!</p>
+                        <button class="btn-go">KEŞFET</button>
+                    </div>
+
+                    <div class="action-card" onclick="startModule('takim-oyunlari')">
+                        <div class="card-icon">🤝</div>
+                        <h3>TAKIM OYUNLARI</h3>
+                        <p>Birlikte hareket et, birlikte kazan.</p>
+                        <button class="btn-go">KEŞFET</button>
+                    </div>
+
+                    <div class="action-card" onclick="startModule('zeka-oyunlari')">
+                        <div class="card-icon">🧠</div>
+                        <h3>STRATEJİ VE ZEKA</h3>
+                        <p>Düşün, planla ve hamleni yap!</p>
+                        <button class="btn-go">KEŞFET</button>
+                    </div>
+
+                    <div class="action-card" onclick="startModule('geleneksel-oyunlar')">
+                        <div class="card-icon">🎭</div>
+                        <h3>KLASİK OYUNLAR</h3>
+                        <p>Eskimeyen sınıf klasikleri...</p>
+                        <button class="btn-go">KEŞFET</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

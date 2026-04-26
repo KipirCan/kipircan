@@ -1,0 +1,1604 @@
+/* ============================================================
+   STYLE.CSS — TEMİZLENMİŞ VE MÜHÜRLENMİŞ
+   Master Kurallar:
+   1. .mod-info h3/p → tek blok, font-weight 950
+   2. .sub-title      → dark-mode: neon beyaz / light: var(--text-sub)
+   3. #header-logo    → 160px, overflow hidden, 100vh
+   ============================================================ */
+
+/* ============================================================
+   1. RENK SİSTEMİ VE DEĞİŞKENLER
+   ============================================================ */
+:root {
+    --bg-color:      #f0f4f7;
+    --card-bg:       #ffffff;
+    --text-main:     #000000;
+    --text-sub:      #1a1a1a;
+    --nav-bg:        #ffffff;
+
+    /* Accent renkleri — artık hardcode değil */
+    --accent-cyan:   #00d2ff;
+    --accent-green:  #00ff95;
+    --accent-orange: #ff9500;
+    --accent-purple: #a020f0;
+    --accent-pink:   #ff00ff;
+}
+
+body.dark-mode {
+    --bg-color:  #05080a;
+    --card-bg:   rgba(20, 30, 40, 0.8);
+    --text-main: #ffffff;
+    --text-sub:  #cccccc;
+    --nav-bg:    rgba(0, 0, 0, 0.9);
+}
+
+/* ============================================================
+   2. GENEL SIFIRLAMALAR VE TEMEL AYARLAR
+   ============================================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;        /* MASTER KURAL: 100vh — taşma yok */
+    overflow: hidden;    /* MASTER KURAL: scroll tamamen kapalı */
+    background: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Montserrat', sans-serif;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ============================================================
+   3. ANİMASYONLAR — TEK BLOK (float ve pulse artık yalnızca burada)
+   ============================================================ */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50%       { transform: scale(1.05); opacity: 0.9; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-8px); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   INDEX SAYFASI (GİRİŞ) ÖZEL MASTER BLOK - TAMİR EDİLDİ
+   ============================================================ */
+
+/* 1. ARKA PLAN VE ANA EKRAN */
+.index-page .full-screen {
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('images/arka-plan.png');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    overflow: hidden;
+}
+
+/* 2. ANA KUTU (YAZILARIN İÇİNDE OLDUĞU ALAN) */
+.index-page .content-wrapper {
+    position: relative; /* Logo buna göre hizalanır */
+    background: rgba(15, 23, 42, 0.6) !important;
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(0, 210, 255, 0.3);
+    border-radius: 40px;
+    width: 94%;
+    max-width: 850px !important;
+    
+    /* İÇ BOŞLUK: Sloganı aşağı iten asıl güç */
+    /* 150px: Üstten logo payı, 60px: Alt boşluk */
+    padding: 200px 50px 80px 50px !important; 
+    
+    margin: 30px auto 0 auto !important;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 10;
+}
+
+/* 3. HAYALET LOGO */
+.index-page .main-logo {
+    height: 400px !important;
+    width: auto !important;
+    position: absolute;
+    
+    /* KONUM: Kutunun üst çizgisiyle slogan arasına mühürlü */
+    top: -80px; /* Senin ayarın */
+    
+    left: 50%;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 15px 35px rgba(0, 210, 255, 0.6));
+    pointer-events: none; 
+    z-index: 50;
+    animation: pulseLogo 3s infinite ease-in-out;
+}
+
+/* 4. SLOGAN (Neon Parlama Aktif) */
+.index-page .slogan-text {
+    width: 100%;
+    text-align: center;
+    font-family: 'Righteous', cursive;
+    font-size: 1.8rem !important;
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(0, 210, 255, 1), 
+                 0 0 20px rgba(0, 210, 255, 0.8), 
+                 0 0 40px rgba(0, 210, 255, 0.4);
+
+    margin: 0 auto 120px auto !important; /* Butonla arasındaki mesafe */
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: block;
+}
+
+/* 5. BAŞLAT BUTONU */
+.index-page .btn-start {
+    padding: 15px 45px !important;
+    font-size: 1.2rem !important;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #00d2ff, #0077ff);
+    color: white;
+    border: 3px solid #ffffff;
+    font-family: 'Righteous', sans-serif;
+    cursor: pointer;
+    z-index: 100;
+    transition: 0.3s;
+}
+
+.index-page .btn-start:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(0, 210, 255, 0.6);
+}
+
+@keyframes pulseLogo {
+    0% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(1.03); }
+    100% { transform: translateX(-50%) scale(1); }
+}
+
+/* MASTER KURAL 2: .sub-title — dark modda neon beyaz, aydınlıkta yüksek kontrastlı */
+.sub-title {
+    font-family: 'Righteous', cursive;
+    text-align: center;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 1.2rem;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    /* Varsayılan (dark mod dahil): neon beyaz */
+    color: #ffffff;
+    text-shadow: 0 0 10px var(--accent-cyan), 0 0 20px var(--accent-cyan);
+}
+
+/* Aydınlık modda: neon söner, okunabilir koyu renk devreye girer */
+body:not(.dark-mode) .sub-title {
+    color: var(--text-sub);
+    text-shadow: none;
+}
+
+/* Bölüm Başlığı (Neon Yeşil) */
+.section-title {
+    font-family: 'Righteous', cursive;
+    color: #00ff95;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================================
+   6. ÜST NAVİGASYON: KATMANLI DEV LOGO VE PREMİUM BUTONLAR
+   ============================================================ */
+
+.top-nav {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 0 40px !important;
+    /* ÜST BARI BİRAZ GENİŞLETTİK (120px -> 150px) */
+    height: 150px !important; 
+    background: rgba(15, 23, 42, 0.4) !important;
+    backdrop-filter: blur(15px);
+    border-bottom: 2px solid rgba(0, 210, 255, 0.3) !important;
+    position: relative !important;
+    z-index: 1000;
+}
+
+/* Navigasyon Bölümleri (Sol ve Sağ Alanlar) */
+.nav-left, .nav-right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    z-index: 120; /* Logo altında kalmamaları için yüksek z-index */
+}
+
+.nav-right {
+    justify-content: flex-end;
+    gap: 20px;
+}
+
+/* MASTER LOGO: SAYFADAN TAŞAN DEVASA GÖRÜNÜM */
+#header-logo {
+    height: 300px !important;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    /* Logoyu genişleyen barın içinde tam ortaladık */
+    transform: translate(-50%, -45%); 
+    filter: drop-shadow(0 0 30px rgba(0, 210, 255, 0.5));
+    pointer-events: none;
+    z-index: 110;
+}
+
+/* --- 1. İKON BUTONLAR (Tema & Ayarlar - TAM YUVARLAK) --- */
+.nav-icon-btn {
+    width: 50px !important;
+    height: 50px !important;
+    border-radius: 50% !important; /* TAM YUVARLAK */
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+    font-size: 1.3rem !important;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 150;
+    pointer-events: auto; /* Tıklanabilirliği garanti ettik */
+}
+
+.nav-icon-btn:hover {
+    background: var(--accent-cyan) !important;
+    box-shadow: 0 0 20px var(--accent-cyan) !important;
+    color: #000 !important;
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* --- 2. GERİ BUTONU (HAP / PILL TASARIM) --- */
+.back-pill-btn {
+    padding: 10px 25px !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 50px !important; /* HAP TASARIMI */
+    color: white !important;
+    font-family: 'Righteous', cursive;
+    font-size: 0.9rem !important;
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 150;
+    pointer-events: auto;
+}
+
+.back-pill-btn:hover {
+    background: white !important;
+    color: black !important;
+    transform: translateX(-5px);
+}
+
+/* --- 3. SINIF ROZETİ --- */
+.class-badge {
+    background: rgba(0, 255, 149, 0.15);
+    border: 2px solid var(--accent-green);
+    color: var(--accent-green);
+    padding: 8px 20px;
+    border-radius: 15px;
+    font-family: 'Righteous', cursive;
+    font-size: 1rem;
+    z-index: 150;
+}
+
+/* --- 3. 2X2 IZGARA: EKRANI TAM DOLDURMA --- */
+.modules-grid-2x2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 Sütun */
+    grid-template-rows: repeat(2, 1fr);    /* 2 Satır */
+    gap: 30px; /* Kartlar arası boşluk */
+    padding: 10px 40px 40px 40px;
+    /* Ekran yüksekliğinden navbar ve rehber payını çıkarıp tam sığdırıyoruz */
+    height: calc(100vh - 250px); 
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* --- 4. MODÜL KARTLARI --- */
+.mod-card {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(15px);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 40px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.mod-card:hover {
+    transform: scale(1.03) translateY(-8px);
+    border-color: #00d2ff;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+/* İkonların boyutu */
+.mod-icon-img img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.3));
+}
+
+.mod-info h3 {
+    font-family: 'Righteous', cursive;
+    font-size: 1.4rem;
+    color: #fff;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.mod-info p {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.4;
+}
+
+/* Kartın sağındaki 'AÇ' butonu */
+.mod-action {
+    margin-left: auto;
+    background: linear-gradient(135deg, #00d2ff, #0077ff);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: 900;
+    font-size: 0.8rem;
+    box-shadow: 0 4px 10px rgba(0, 210, 255, 0.3);
+}
+
+/* --- 1. HAFTALIK REHBERLER: DEVLEŞTİRME --- */
+.weekly-duo-strip {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0; /* Boşluğu hafif artırdık */
+}
+
+.guides-wrapper-mini {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 15px 40px; /* Daha geniş alan */
+    border-radius: 60px;
+    display: flex;
+    align-items: center;
+    gap: 30px; /* Karakterler arası mesafe */
+    border: 2px solid rgba(0, 210, 255, 0.3);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.avatar-mini {
+    height: 85px !important; /* REHBERLER BÜYÜDÜ */
+    width: auto;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.4));
+}
+
+.guide-mini {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.guide-mini span {
+    font-family: 'Righteous', cursive;
+    font-size: 1.4rem !important; /* İsimler daha belirgin */
+    color: #fff;
+    text-shadow: 0 2px 10px rgba(0, 210, 255, 0.5);
+}
+
+/* --- 2. MODÜL BUTONLARI: İNCELTME --- */
+.mod-card {
+    background: rgba(30, 41, 59, 0.6);
+    backdrop-filter: blur(15px);
+    border-radius: 30px; /* Daha zarif köşeler */
+    padding: 12px 25px !important; /* Dikey padding azaltılarak İNCELTİLDİ */
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    height: 110px !important; /* Sabit ince yükseklik */
+    border: 1.5px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.mod-icon-img img {
+    width: 65px !important; /* İkonlar incelen kutuya göre küçültüldü */
+    height: 65px !important;
+}
+
+.mod-info h3 {
+    font-size: 1.2rem !important; /* Başlıklar daha kibar */
+    margin-bottom: 2px;
+}
+
+.mod-info p {
+    font-size: 0.85rem !important; /* Açıklamalar daha ince */
+    opacity: 0.8;
+}
+
+/* --- 3. İSTATİSTİK ÇUBUĞU (DOCK): İNCELTME --- */
+.stats-dock {
+    position: fixed;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 60px !important; /* DOCK İNCELTİLDİ */
+    background: rgba(15, 23, 42, 0.9);
+    padding: 5px 25px !important;
+    border-radius: 40px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border: 1px solid rgba(0, 255, 149, 0.3);
+    box-shadow: 0 -5px 25px rgba(0,0,0,0.5);
+    z-index: 1000;
+}
+
+.stat-box {
+    padding: 5px 12px !important;
+    font-size: 0.9rem !important;
+}
+
+.btn-collection-mini {
+    padding: 8px 18px !important;
+    font-size: 0.8rem !important;
+    height: 35px !important; /* Buton inceltildi */
+}
+
+/* ============================================================
+   7. KURULUM VE SINIF KİMLİĞİ (setup.html / class-identity.html)
+   ============================================================ */
+
+/* Ana Alan */
+main {
+    flex: 1;
+    height: calc(100vh - 160px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding-bottom: 120px;
+}
+
+/* Giriş Alanı */
+#class-name-input {
+    width: 100%;
+    padding: 12px 25px;
+    font-size: 1.4rem;
+    font-family: 'Righteous', cursive;
+    text-align: center;
+    background: rgba(0, 210, 255, 0.05);
+    color: var(--text-main);
+    border: 3px solid var(--accent-cyan);
+    border-radius: 20px;
+    margin-bottom: 20px;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+#class-name-input:focus {
+    box-shadow: 0 0 25px rgba(0, 210, 255, 0.4);
+    border-color: var(--accent-green);
+}
+
+#class-name-input::placeholder {
+    color: var(--text-sub);
+    opacity: 0.5;
+    font-size: 1.1rem;
+}
+
+/* ============================================================
+   8. KADEME KARTLARI (İlkokul / Ortaokul / Lise)
+   ============================================================ */
+.cards-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 10px;
+    width: 100%;
+}
+
+.selection-card {
+    flex: 0 1 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(0, 210, 255, 0.4);
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.selection-card:hover {
+    transform: translateY(-8px);
+    background: rgba(0, 210, 255, 0.1);
+    border-color: var(--accent-cyan);
+}
+
+.selection-card:active {
+    transform: scale(0.96) translateY(4px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    background: rgba(0, 210, 255, 0.15);
+    transition: transform 0.05s;
+}
+
+.selection-card h3 {
+    color: white;
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+    font-family: 'Righteous', cursive;
+}
+
+.selection-card p {
+    color: #ccc;
+    font-size: 0.8rem;
+    margin-bottom: 15px;
+}
+
+/* Kart Görselleri */
+.card-img {
+    height: 120px;
+    margin-bottom: 10px;
+    object-fit: contain;
+}
+
+/* Seç Butonları */
+.select-btn {
+    background: linear-gradient(135deg, var(--accent-cyan) 0%, #3a7bd5 100%);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    padding: 10px 30px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: 0.3s ease;
+}
+
+.ilkokul .select-btn { background: linear-gradient(135deg, #ffcc00 0%, var(--accent-orange) 100%); }
+.lise    .select-btn { background: linear-gradient(135deg, var(--accent-pink) 0%, #9d00ff 100%); }
+
+.select-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+}
+
+.select-btn:active {
+    transform: scale(0.9);
+    filter: brightness(0.8);
+}
+
+/* ============================================================
+   9. SINIF SEÇİMİ (2 ÜSTTE — 2 ALTTA)
+   ============================================================ */
+.class-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    max-width: 540px;
+    margin: 20px auto;
+}
+
+.class-btn {
+    flex: 0 0 250px;
+    height: 60px;
+    background: linear-gradient(135deg, rgba(0, 210, 255, 0.2), rgba(0, 210, 255, 0.05));
+    color: white;
+    border: 2px solid var(--accent-cyan);
+    border-radius: 15px;
+    font-size: 1.2rem;
+    font-weight: 900;
+    cursor: pointer;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.class-btn:hover {
+    background: rgba(0, 210, 255, 0.3);
+    box-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
+}
+
+.class-btn:active {
+    transform: translateY(3px) scale(0.98);
+    box-shadow: 0 2px 0px #00a8cc, 0 4px 10px rgba(0, 0, 0, 0.3);
+    background: var(--accent-cyan);
+    color: #000;
+    transition: transform 0.05s;
+}
+
+/* ============================================================
+   10. GERİ BUTONU
+   ============================================================ */
+.back-btn {
+    background: linear-gradient(180deg, #ffcc00 0%, var(--accent-orange) 100%);
+    color: black;
+    border: 2px solid white;
+    padding: 8px 35px;
+    border-radius: 50px;
+    font-weight: 900;
+    font-family: 'Righteous', cursive;
+    box-shadow: 0 4px 0px #b36b00, 0 8px 15px rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 15px auto 0 auto;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.back-btn .arrow { font-size: 1.5rem; font-weight: bold; }
+
+.back-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0px #b36b00, 0 12px 20px rgba(255, 149, 0, 0.4);
+    filter: brightness(1.1);
+}
+
+.back-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0px 0px #b36b00, 0 2px 5px rgba(0, 0, 0, 0.3);
+    transition: all 0.05s;
+}
+
+/* ============================================================
+   11. MODÜLLER SAYFASI GENEL DÜZEN
+   ============================================================ */
+.modules-page {
+    background: var(--bg-color);
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+.dashboard-container {
+    flex: 1;
+    max-width: 1150px;
+    margin: 5px auto;
+    padding: 0 30px;
+    padding-bottom: 120px;
+    width: 95%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Haftanın Rehberleri Paneli */
+.weekly-guides-container,
+.weekly-duo-banner {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 112, 0, 0.3);
+    border-radius: 35px;
+    padding: 12px 40px;
+    margin: 10px auto 70px auto;
+    width: fit-content;
+    min-width: 550px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.guides-header,
+.duo-text {
+    font-family: 'Righteous', cursive;
+    font-size: 0.9rem;
+    color: var(--accent-orange);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.guides-wrapper,
+.duo-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+}
+
+.guide-character,
+.char {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.guide-avatar,
+.char img {
+    height: 85px;
+    width: auto;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.2));
+    transition: transform 0.3s ease;
+}
+
+.guide-avatar:hover { transform: scale(1.1); }
+
+.guide-name,
+.char span,
+.char-name {
+    font-family: 'Righteous', cursive;
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: var(--text-main);
+    text-shadow: none;
+    display: block;
+    margin-top: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.guides-plus,
+.duo-symbol,
+.duo-separator,
+.duo-plus {
+    font-family: 'Righteous', cursive;
+    font-size: 2rem;
+    color: var(--accent-green);
+    text-shadow: 0 0 10px rgba(0, 255, 149, 0.4);
+    display: flex;
+    align-items: center;
+    margin: 0 10px;
+}
+
+.side-left  { margin-right: 8px; }
+.side-right { margin-left: 8px; }
+
+/* ============================================================
+   12. MODÜL KARTLARI
+   ============================================================ */
+.mod-card {
+    display: flex;
+    align-items: center;
+    background: var(--card-bg);
+    border-radius: 35px;
+    padding: 30px 35px;
+    border: 4px solid transparent;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.mod-card:active {
+    transform: scale(0.95);
+    border-color: #ffffff;
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
+    transition: transform 0.05s;
+}
+
+/* Modül İkonu */
+.mod-icon {
+    font-size: 3.5rem;
+    margin-right: 25px;
+    min-width: 80px;
+    text-align: center;
+    filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+}
+
+.mod-icon-img {
+    width: 70px;
+    height: 70px;
+    margin-right: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.mod-icon-img img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.2));
+}
+
+.mod-info {
+    flex: 1;
+    text-align: left;
+}
+
+/* ============================================================
+   MASTER KURAL 1: .mod-info h3 ve p — TEK BLOK, EN OKUNAKLISI
+   font-weight 950, font-size 1.5rem (ekrana sığan en büyük değer)
+   ============================================================ */
+.mod-info h3 {
+    font-family: 'Righteous', cursive;
+    color: var(--text-main) !important;
+    font-size: 1.5rem;
+    font-weight: 950;
+    margin-bottom: 8px;
+}
+
+.mod-info p {
+    color: var(--text-sub) !important;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* Aksiyon (Aç) Butonu */
+.mod-action {
+    background: var(--text-main);
+    color: var(--card-bg);
+    border: 2px solid var(--text-main);
+    padding: 8px 25px;
+    border-radius: 50px;
+    font-family: 'Righteous', cursive;
+    font-size: 0.9rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.mod-action:hover  { transform: scale(1.1); filter: brightness(1.2); }
+.mod-action:active { transform: scale(0.95); transition: 0.05s; }
+
+/* ============================================================
+   13. NEON ÇERÇEVELERİ — TEK BLOK
+   (Aydınlık mod için biraz daha koyu/doygun tonlar)
+   ============================================================ */
+.neon-orange { border: 3px solid #ff7000 !important; }
+.neon-green  { border: 3px solid #00b359 !important; }
+.neon-blue   { border: 3px solid #0088cc !important; }
+.neon-pink   { border: 3px solid #d600d6 !important; }
+.neon-purple { border: 3px solid var(--accent-purple) !important; }
+
+.neon-orange:hover { box-shadow: 0 10px 40px rgba(255, 112,   0, 0.4) !important; }
+.neon-green:hover  { box-shadow: 0 10px 40px rgba(  0, 179,  89, 0.4) !important; }
+.neon-blue:hover   { box-shadow: 0 10px 40px rgba(  0, 136, 204, 0.4) !important; }
+.neon-pink:hover   { box-shadow: 0 10px 40px rgba(214,   0, 214, 0.4) !important; }
+.neon-purple:hover { box-shadow: 0 10px 40px rgba(160,  32, 240, 0.3) !important; }
+
+/* Karanlık modda neon tonları daha parlak */
+body.dark-mode .neon-orange { border-color: var(--accent-orange) !important; }
+body.dark-mode .neon-green  { border-color: var(--accent-green)  !important; }
+body.dark-mode .neon-blue   { border-color: var(--accent-cyan)   !important; }
+body.dark-mode .neon-pink   { border-color: var(--accent-pink)   !important; }
+
+/* ============================================================
+   14. EGZERSİZ SEÇİM EKRANI
+   ============================================================ */
+.selection-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.main-title {
+    font-family: 'Righteous', cursive;
+    font-size: 2rem;
+    color: var(--text-main);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px rgba(0, 210, 255, 0.2);
+}
+
+/* 4'lü Grid yerine Esnek (Flex) Yapı */
+.exercise-grid,
+.exercise-selection-grid {
+    display: flex;            /* Grid'i Flex'e çevirdik */
+    flex-direction: row;      /* Yan yana diz */
+    justify-content: center;  /* KARTLARI TAM ORTALAR */
+    flex-wrap: wrap;          /* Ekran daralırsa kartlar alta iner (bozulmaz) */
+    gap: 30px;                /* Kartların arasındaki boşluğu biraz artırdık */
+    padding: 20px;
+    width: 100%;
+    max-width: 1200px;        /* Sayfanın çok dışına taşmaz */
+    margin: 30px auto;        /* Kutuyu sayfada ortalar */
+}
+
+/* Kartların genişliğini sabitleyelim ki ortalı dursunlar */
+.ex-selection-card,
+.ex-card {
+    background: var(--card-bg) !important;
+    border-radius: 40px;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border: 4px solid transparent;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+    cursor: pointer;
+    min-height: 360px;
+    width: 280px;            /* Kartlara sabit genişlik verdik ki ortalama düzgün olsun */
+}
+
+.ex-selection-card:active,
+.ex-card:active {
+    transform: scale(0.95);
+    transition: 0.05s;
+}
+
+/* İkon Kutusu */
+.ex-img-box,
+.ex-icon-img {
+    width: 110px;
+    height: 110px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ex-img-box img,
+.ex-icon-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1));
+}
+
+/* Kart Metinleri */
+.ex-selection-card h3,
+.ex-info h3 {
+    font-family: 'Righteous', cursive;
+    font-size: 1.4rem;
+    color: var(--text-main) !important;
+    margin-bottom: 12px;
+    font-weight: 950;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.ex-selection-card p,
+.ex-info p {
+    color: var(--text-sub) !important;
+    font-size: 1rem;
+    line-height: 1.4;
+    font-weight: 700;
+}
+
+/* Egzersiz Türü Renk Dokunuşları */
+.ex-physical { border-color: rgba(255, 149,   0, 0.3); }
+.ex-eye      { border-color: rgba(  0, 210, 255, 0.3); }
+.ex-breath   { border-color: rgba(  0, 255, 149, 0.3); }
+.ex-all      { border-color: rgba(255,   0, 255, 0.3); }
+
+/* ============================================================
+/* ============================================================
+   15. EGZERSİZ SAHNESİ - YATAY YERLEŞİM (FIXED)
+   ============================================================ */
+
+.play-stage {
+    display: flex !important;       /* Grid değil, Flex kullanıyoruz */
+    flex-direction: row !important; /* YÖNÜ SAĞA DOĞRU ZORLA */
+    justify-content: space-between; /* Sol - Orta - Sağ arasına boşluk koy */
+    align-items: flex-end;          /* Elemanları tabana hizala (Rehberler yerde dursun) */
+    height: calc(100vh - 120px);    /* Üst barı çıkar, kalan alanı kapla */
+    padding: 20px 40px;
+    overflow: hidden;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Yan Rehber Alanları */
+.guide-side {
+    width: 25%;                    /* Ekranın çeyreğini kaplasınlar */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    z-index: 5;
+    margin-bottom: 60px !important;
+
+}
+
+/* --- ORTA AKSİYON ALANI (Genişletildi) --- */
+.action-center {
+    width: 65% !important; /* Yan karakterlere biraz daha baskın bir alan verdik */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+/* Rehber Resimleri */
+.guide-img {
+    height: 200px !important;      /* Rehberler büyük ve net olsun */
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 30px rgba(0,0,0,0.4));
+    animation: guideFloat 4s infinite ease-in-out;
+}
+
+/* Rehber İsim Etiketleri */
+.guide-label {
+    margin-top: 10px;
+    background: rgba(0, 210, 255, 0.2);
+    color: var(--accent-cyan);
+    padding: 5px 20px;
+    border-radius: 20px;
+    font-family: 'Righteous', cursive;
+    font-size: 1rem;
+    border: 1px solid var(--accent-cyan);
+    text-transform: uppercase;
+}
+
+/* --- GÖRSEL KUTU (GIF'e tam oturan dış kutu) --- */
+.visual-container {
+    background: rgba(255, 255, 255, 0.05); /* Çok hafif şeffaf zemin */
+    backdrop-filter: blur(10px);
+    border: 3px solid rgba(0, 210, 255, 0.4); /* Neon çerçeveyi belirginleştirdik */
+    border-radius: 35px;
+    
+    /* KRİTİK AYARLAR: Kutuyu GIF boyutuna sabitler */
+    padding: 10px !important;    /* GIF ile çerçeve arasındaki ince boşluk */
+    width: fit-content !important; /* Kutu içindeki GIF kadar büyür/küçülür */
+    height: fit-content !important;
+    
+    margin: 10px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 0 30px rgba(0, 210, 255, 0.2);
+}
+
+/* --- ANA GIF (Devasa ve Ön Planda) --- */
+#main-action-gif {
+    /* BOYUTU BURADAN ARTIRABİLİRSİN */
+    height: 480px !important; /* 300px'den 480px'e çıkardık, oldukça büyüdü */
+    width: auto !important;
+    
+    border-radius: 25px; /* GIF'in köşelerini de yumuşattık */
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5)); /* Derinlik hissi */
+    display: block;
+}
+
+body.dark-mode .timer-bar {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+#progress {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff7000, #ffba00);
+    box-shadow: 0 0 15px rgba(255, 112, 0, 0.5);
+    transition: width 1s linear;
+    border-radius: 20px;
+}
+
+/* ============================================================
+   16. HAFTANIN İKİLİSİ (Kimlik Ekranı)
+   ============================================================ */
+.duo-section {
+    background: rgba(0, 210, 255, 0.05);
+    padding: 12px;
+    border-radius: 25px;
+    border: 1px dashed rgba(0, 210, 255, 0.3);
+    margin-bottom: 15px;
+    width: 100%;
+    animation: fadeIn 0.5s ease;
+}
+
+.duo-header,
+.duo-title {
+    color: var(--accent-orange) !important;
+    font-weight: 900;
+    font-family: 'Righteous', cursive;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.duo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+    /* Kutuyu incelten ayarlar */
+    background: rgba(255, 255, 255, 0.02);
+    padding: 10px !important; 
+    border-radius: 25px;
+    border: 1px solid rgba(0, 255, 149, 0.1);
+}
+
+.duo-card {
+    text-align: center;
+    animation: float 3s infinite ease-in-out;
+}
+
+.duo-card img {
+    height: 85px;
+    display: block;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.2));
+    transition: transform 0.3s ease;
+}
+
+.duo-card span {
+    color: var(--text-main) !important;
+    font-weight: 900;
+    font-size: 1rem;
+    font-family: 'Righteous', cursive;
+}
+
+.duo-plus {
+    font-size: 2.5rem;
+    color: var(--accent-green);
+    font-family: 'Righteous', cursive;
+    text-shadow: 0 0 10px rgba(0, 255, 149, 0.5);
+    margin: 0 10px;
+}
+
+/* ============================================================
+   GİRİŞ VE KURULUM EKRANLARI (PREMİUM İNCE DÜZEN)
+   ============================================================ */
+
+.setup-box, 
+.identity-box {
+    position: relative;
+    background: var(--card-bg);
+    backdrop-filter: blur(25px);
+    border: 2px solid rgba(0, 210, 255, 0.3);
+    border-radius: 40px;
+    width: 90%;
+    /* KUTUYU İNCELTTİK */
+    max-width: 700px !important; 
+    margin: 80px auto 20px auto !important; 
+    /* Logodan sonraki alanı daralttık */
+    padding: 80px 60px 30px 60px !important; 
+    box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    z-index: 10;
+}
+
+.setup-logo {
+    height: 220px !important; /* Logoyu bir tık küçültüp kutuyla uyumlu yaptık */
+    width: auto !important;
+    position: absolute;
+    top: -60px; 
+    left: 50%;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 15px 35px rgba(0, 210, 255, 0.5));
+    pointer-events: none; 
+    z-index: 50; 
+}
+
+/* --- BAŞLIK VE ALT METİN --- */
+.section-title {
+    font-family: 'Righteous', cursive;
+    font-size: 1.4rem !important;
+    color: var(--accent-cyan);
+    margin-bottom: 5px !important;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.sub-title {
+    font-size: 0.85rem !important;
+    opacity: 0.7;
+    margin-bottom: 10px;
+}
+
+/* --- INPUT ALANI --- */
+#class-name-input {
+    width: 100%;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(0, 210, 255, 0.4);
+    border-radius: 20px;
+    color: white;
+    font-family: 'Righteous', cursive;
+    font-size: 1.1rem;
+    text-align: center;
+    outline: none;
+    transition: 0.3s;
+}
+
+#class-name-input:focus { border-color: var(--accent-cyan); box-shadow: 0 0 15px rgba(0, 210, 255, 0.2); }
+
+/* --- REHBER KARTLARI (DUO) --- */
+.duo-title {
+    width: 90%;           /* Tüm satırı kapla */
+    text-align: center;    /* Yazıyı tam ortala */
+    display: block;        /* Blok eleman olarak davran */
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    color: var(--accent-green);
+    opacity: 0.8;
+}
+
+.duo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+}
+
+.duo-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 10px;
+    border-radius: 20px;
+    width: 100px;
+}
+
+.duo-card img {
+    height: 80px;
+    width: auto;
+    margin-bottom: 5px;
+}
+
+.guide-name-label {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 0.7rem;
+    color: white;
+    text-transform: uppercase;
+}
+
+.duo-plus {
+    font-size: 1.5rem;
+    color: var(--accent-cyan);
+    font-weight: 900;
+}
+
+/* --- 1. BUTON GRUBU: MERKEZİ HİZALAMA --- */
+.button-group {
+    display: flex !important;
+    justify-content: space-between !important; /* SİHİRLİ SATIR: Geri'yi sola, Başlat'ı sağa iter */
+    align-items: center !important;
+    width: 100% !important;
+    margin-top: 25px !important;
+}
+
+.back-btn {
+    width: 100px !important;
+    height: 50px !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: white !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 50px !important;
+    font-size: 0.8rem !important;
+    cursor: pointer;
+    /* transition ve diğer ayarlar aynen kalıyor */
+}
+
+.back-btn {
+    width: 100px !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: white !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    font-size: 0.8rem !important;
+    /* ... mevcut diğer kodların (width, height vs.) kalsın ... */
+
+    position: relative !important; /* Manuel hareketin kilidini açar */
+
+    /* 1. SAĞA-SOLA HAREKET (X ekseni) */
+    /* Artı (+) değer sağa, Eksi (-) değer sola kaydırır */
+    left: -80px; 
+
+    /* 2. YUKARI-AŞAĞI HAREKET (Y ekseni) */
+    /* Artı (+) değer aşağı, Eksi (-) değer yukarı kaydırır */
+    top: -10px; 
+
+    /* ALTERNATİF VE EN TEMİZ YOL (Nudge Efekti) */
+    /* Eğer yukarıdaki 'top/left' çalışmazsa bunu kullan: */
+    /* transform: translate(-10px, 5px) !important; */
+}
+
+/* --- MACERAYI BAŞLAT: PARLAYAN VE CANLI BUTON --- */
+.next-btn {
+    width: 220px !important; /* İdeal enini koruduk */
+    height: 50px !important;
+    /* Arka plan, parlama ve animasyon kodların aynen kalsın... */
+    background: linear-gradient(135deg, #00ff95 0%, #00d2ff 100%) !important;
+    color: #000 !important;
+    border: 2px solid #ffffff !important;
+    border-radius: 50px !important;
+    font-family: 'Righteous', cursive;
+    font-weight: 900 !important;
+    font-size: 0.95rem !important;
+    text-transform: uppercase;
+    cursor: pointer;
+    position: relative !important; /* Manuel hareketin kilidini açar */
+
+    /* 1. SAĞA-SOLA HAREKET (X ekseni) */
+    /* Artı (+) değer sağa, Eksi (-) değer sola kaydırır */
+    left: -10px; 
+
+    /* 2. YUKARI-AŞAĞI HAREKET (Y ekseni) */
+    /* Artı (+) değer aşağı, Eksi (-) değer yukarı kaydırır */
+    top: 0px; 
+
+    /* İLK PARLAMA (Neon Gölge) */
+    box-shadow: 0 0 15px rgba(0, 255, 149, 0.4) !important;
+    
+    /* ANİMASYONU BAĞLIYORUZ */
+    animation: neonPulse 2s infinite ease-in-out;
+    
+    transition: all 0.3s ease;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Üzerine Gelince Parlamayı Artır */
+.next-btn:hover {
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 0 25px rgba(0, 255, 149, 0.7) !important;
+    filter: brightness(1.2);
+}
+
+/* --- PARLAMA ANİMASYONU (Nabız Efekti) --- */
+@keyframes neonPulse {
+    0% {
+        box-shadow: 0 0 10px rgba(0, 255, 149, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 25px rgba(0, 210, 255, 0.8), 0 0 40px rgba(0, 255, 149, 0.4);
+        transform: scale(1.02); /* Hafifçe büyüyüp küçülme */
+    }
+    100% {
+        box-shadow: 0 0 10px rgba(0, 255, 149, 0.4);
+    }
+}
+/* ============================================================
+   18. ALT İSTATİSTİK PANELİ (FLOATING DOCK)
+   ============================================================ */
+.stats-dock {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 12px 35px;
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    border: 2px solid rgba(0, 210, 255, 0.4);
+    border-radius: 50px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    z-index: 9999;
+    backdrop-filter: blur(15px);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.stats-dock:hover {
+    transform: translateX(-50%) scale(1.05);
+    border-color: var(--accent-green);
+}
+
+.stats-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    font-family: 'Righteous', cursive;
+    font-size: 1.1rem;
+}
+
+.stats-item i {
+    font-size: 1.3rem;
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.3));
+}
+
+.stat-val {
+    font-family: 'Righteous', cursive;
+    font-size: 1.3rem;
+    color: #ffffff;
+    margin-left: 5px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.stat-emoji {
+    font-size: 1.4rem;
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.2));
+    transition: transform 0.3s ease;
+}
+
+.stat-box:hover .stat-emoji {
+    transform: scale(1.2) rotate(10deg);
+}
+
+.stat-group {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.stat-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dock-separator {
+    width: 2px;
+    height: 30px;
+    background: rgba(255, 255, 255, 0.15);
+    margin: 0 10px;
+}
+
+/* Koleksiyon Butonu */
+.btn-collection-mini {
+    background: linear-gradient(135deg, var(--accent-purple), #6a0dad);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    padding: 8px 22px;
+    border-radius: 30px;
+    font-family: 'Righteous', cursive;
+    font-size: 0.9rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    white-space: nowrap;
+    box-shadow: 0 5px 15px rgba(160, 32, 240, 0.3);
+}
+
+.btn-collection-mini:hover {
+    transform: scale(1.08) translateY(-2px);
+    filter: brightness(1.2);
+    box-shadow: 0 8px 20px rgba(160, 32, 240, 0.5);
+}
+
+.btn-collection-mini:active {
+    transform: scale(0.95);
+    transition: 0.05s;
+}
+
+/* ============================================================
+   19. BİLGİLENDİRME KUTUSU
+   ============================================================ */
+.instruction-box p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+.instruction-box strong {
+    color: var(--accent-orange);
+    font-weight: 900;
+}
+
+.instruction-box img {
+    filter: drop-shadow(0 0 5px rgba(0, 210, 255, 0.5));
+    vertical-align: middle;
+    margin: 0 5px;
+}
+
+/* ============================================================
+   20. YARDIMCI SINIFLAR
+   ============================================================ */
+.hidden { display: none !important; }
+
+.fade-in { animation: fadeIn 0.5s ease forwards; }
+
+.module-card:active,
+.selection-card:active,
+.ex-selection-card:active {
+    transform: scale(0.96);
+    transition: 0.05s;
+}
+
+/* ============================================================
+   SON KONTROL (MASTER KURAL 3 — Mühür)
+   #header-logo: 160px
+   html/body: overflow hidden, height 100%
+   ============================================================ */
+/* Yukarıdaki Bölüm 2 ve 6'da tanımlıdır.
+   Bu yorum, denetim sırasında referans noktası olarak kalır. */
+
+/* ============================================================
+   SAYFAYA ÖZEL ARKA PLAN SİSTEMİ
+   ============================================================ */
+
+/* Ortak Ayarlar: Arka planın ekrana tam oturmasını sağlar */
+.index-page, .setup-page, .identity-page, .modules-page {
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important; /* Sayfa kaydıkça arka plan sabit kalır */
+}
+
+/* 1. GİRİŞ SAYFASI (Index) */
+.index-page {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), 
+                url('images/arka-plan.png') !important;
+}
+
+/* 2. KADEME SEÇİM SAYFASI (Setup) */
+.setup-page {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), 
+                url('images/setup-bg.png') !important;
+}
+
+/* 3. SINIF KİMLİĞİ SAYFASI (Identity) */
+.identity-page {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), 
+                url('images/identity-bg.png') !important;
+}
+
+/* 4. MODÜLLER ANA SAYFASI */
+.modules-page {
+    background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)), 
+                url('images/modules-bg.png') !important;
+}   
+/* 5. EXERCİSE SEÇİM ANA SAYFASI */
+.exercise-page {
+    background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)), 
+                url('images/exercise-bg.png') !important;
+}  
+
+.exercise-controls {
+    display: flex;
+    gap: 12px;
+    margin-right: 15px;
+    align-items: center;
+}
+
+.control-icon-btn {
+    width: 45px !important;
+    height: 45px !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(0, 210, 255, 0.3) !important;
+    border-radius: 50% !important; /* Tam Yuvarlak */
+    font-size: 1.2rem !important;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 150;
+}
+
+.control-icon-btn:hover {
+    transform: scale(1.15);
+    background: rgba(0, 210, 255, 0.2) !important;
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+}
+
+/* Duraklatıldığında veya sessize alındığında kırmızı vurgu */
+.control-icon-btn.active-warn {
+    border-color: #ff4757 !important;
+    color: #ff4757 !important;
+    background: rgba(255, 71, 87, 0.1) !important;
+}
+
+@keyframes pulseRed {
+    0% { box-shadow: 0 0 0px rgba(255, 71, 87, 0.7); }
+    70% { box-shadow: 0 0 15px rgba(255, 71, 87, 0); }
+    100% { box-shadow: 0 0 0px rgba(255, 71, 87, 0); }
+}

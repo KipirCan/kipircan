@@ -1,0 +1,22 @@
+{
+  "name": "KıpırCan",
+  "short_name": "KıpırCan",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#05080a",
+  "theme_color": "#00d2ff",
+  "icons": [
+  {
+    "src": "images/logo-192.png",
+    "sizes": "192x192",
+    "type": "image/png",
+    "purpose": "any" 
+  },
+  {
+    "src": "images/logo-512.png",
+    "sizes": "512x512",
+    "type": "image/png",
+    "purpose": "any"
+  }
+]
+}

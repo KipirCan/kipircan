@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <link rel="icon" type="image/png" href="images/logo-192.png">
+    <link rel="manifest" href="manifest.json">
+    <meta charset="UTF-8">
+    <title>KIPIRCAN - Sınıf Kimliği</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;900&family=Righteous&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="identity-page dark-mode">
+    <div class="full-screen">
+        <div class="setup-box identity-box">
+            
+            <header class="setup-header">
+                <img src="images/kipircan-logo.png" class="setup-logo" alt="Logo">
+                <p class="sub-title">Küçük Hareket, Büyük Değişim!</p>
+            </header>
+
+            <section class="name-section">
+                <h2 class="section-title">SINIFINA BİR AD VER</h2>
+                <input type="text" id="class-name-input" placeholder="Örn: 8-A Yıldızları..." maxlength="30">
+            </section>
+
+            <section class="duo-section">
+                <h4 class="duo-title">HAFTANIN REHBERLERİ</h4>
+                <div class="duo-container">
+                    
+                    <div class="duo-card">
+                        <img id="guide-img-1" src="" alt="Rehber 1">
+                        <span id="guide-name-1" class="guide-name-label">...</span>
+                    </div>
+
+                    <div class="duo-plus">+</div>
+
+                    <div class="duo-card">
+                        <img id="guide-img-2" src="" alt="Rehber 2">
+                        <span id="guide-name-2" class="guide-name-label">...</span>
+                    </div>
+
+                </div>
+            </section>
+
+            <div class="button-group">
+                <button onclick="anaSayfayaDon()" class="back-btn">GERİ</button>
+                <button onclick="kimlikKaydet()" class="next-btn">MACERAYI BAŞLAT 🚀</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

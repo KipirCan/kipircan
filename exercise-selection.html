@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>KIPIRCAN - Egzersiz Seçimi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;900&family=Righteous&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="exercise-page dark-mode">
+    <nav class="top-nav">
+        <div class="nav-section nav-left">
+            <button onclick="window.location.href='modules.html'" class="nav-icon-btn" title="Geri Dön">⬅</button>
+        </div>
+        <div class="nav-section nav-center">
+            <img src="images/kipircan-logo.png" alt="KıpırCan Logo" id="header-logo">
+        </div>
+        <div class="nav-section nav-right">
+            <button onclick="toggleTheme()" class="nav-icon-btn" id="theme-toggle">🌙</button>
+        </div>
+    </nav>
+    <main class="dashboard-container">
+        <div class="selection-header">
+            <h2 class="main-title">Hadi, Bir Egzersiz Seçelim!</h2>
+        </div>
+        <div class="exercise-grid">
+            <div class="ex-selection-card neon-orange" onclick="startExercise('physical')">
+                <div class="ex-img-box"><img src="images/ex-fiziksel.png" alt="Fiziksel"></div>
+                <h3>Fiziksel Egzersiz</h3>
+                <p>Hareket Et, Canlan!<br>Enerjini serbest bırak.</p>
+            </div>
+            <div class="ex-selection-card neon-blue" onclick="startExercise('eye')">
+                <div class="ex-img-box"><img src="images/ex-goz.png" alt="Göz"></div>
+                <h3>Göz Egzersizleri</h3>
+                <p>Dinlen ve Odaklan!<br>Bakışlarını tazele.</p>
+            </div>
+            <div class="ex-selection-card neon-green" onclick="startExercise('breath')">
+                <div class="ex-img-box"><img src="images/ex-nefes.png" alt="Nefes"></div>
+                <h3>Nefes Egzersizleri</h3>
+                <p>Nefes Al, Sakinleş!<br>Huzuru hisset.</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

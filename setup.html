@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <link rel="icon" type="image/png" href="images/logo-192.png">
+    <link rel="manifest" href="manifest.json">
+    <meta charset="UTF-8">
+    <title>KIPIRCAN - Kurulum</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;900&family=Righteous&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="setup-page dark-mode">
+    <div class="full-screen">
+        <div class="setup-box">
+            
+            <header class="setup-header">
+                <img src="images/kipircan-logo.png" class="setup-logo" alt="KıpırCan Logo">
+                <p class="sub-title">Küçük Hareket, Büyük Değişim!</p>
+            </header>
+
+            <div id="step-1">
+                <h2 class="section-title">OKUL KADEMESİ SEÇİMİ</h2>
+                <div class="cards-container">
+                    <div class="selection-card ilkokul" onclick="kademeSec('ilkokul')">
+                        <div class="card-glow"></div>
+                        <img src="images/karakter-ilkokul.png" alt="İlkokul" class="card-img">
+                        <h3>İLKOKUL</h3>
+                        <p>Eğlenceli oyunlar ve temel hareketler.</p>
+                        <button class="select-btn">SEÇ</button>
+                    </div>
+
+                    <div class="selection-card ortaokul" onclick="kademeSec('ortaokul')">
+                        <div class="card-glow"></div>
+                        <img src="images/karakter-ortaokul.png" alt="Ortaokul" class="card-img">
+                        <h3>ORTAOKUL</h3>
+                        <p>Denge ve enerji dolu mola aktiviteleri.</p>
+                        <button class="select-btn">SEÇ</button>
+                    </div>
+
+                    <div class="selection-card lise" onclick="kademeSec('lise')">
+                        <div class="card-glow"></div>
+                        <img src="images/karakter-lise.png" alt="Lise" class="card-img">
+                        <h3>LİSE</h3>
+                        <p>Performans ve stresi azaltma egzersizleri.</p>
+                        <button class="select-btn">SEÇ</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="step-2" class="hidden">
+                <h2 id="step-2-title" class="section-title">SINIF SEVİYESİ SEÇİMİ</h2>
+                <div id="class-buttons" class="class-grid"></div>
+                <button onclick="geriGit()" class="back-btn">
+    <span style="font-size: 1.8rem; font-weight: bold;">←</span> GERİ DÖN
+</button>
+            </div>
+
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

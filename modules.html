@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>KIPIRCAN - Modüller</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;900&family=Righteous&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="modules-page dark-mode">
+
+<nav class="top-nav">
+    <div class="nav-section nav-left">
+        <div class="class-badge" id="selected-class-name">YÜKLENİYOR...</div>
+    </div>
+
+    <div class="nav-section nav-center">
+        <img src="images/kipircan-logo.png" alt="KıpırCan Logo" id="header-logo">
+    </div>
+
+    <div class="nav-section nav-right">
+        <button onclick="toggleTheme()" class="nav-icon-btn" id="theme-toggle">☀️</button>
+        <button onclick="window.location.href='class-identity.html'" class="nav-icon-btn">📝</button>
+        <button class="nav-icon-btn">⚙️</button>
+    </div>
+</nav>
+
+
+
+<main class="dashboard-container">
+    <section class="weekly-duo-strip">
+        <div class="guides-wrapper-mini">
+            <div class="guide-mini">
+                <span id="guide-name-1">KIPIR</span>
+                <img id="guide-img-1" src="images/kipir.png" class="avatar-mini">
+            </div>
+            <div class="guides-plus-mini">+</div>
+            <div class="guide-mini">
+                <img id="guide-img-2" src="images/can.png" class="avatar-mini">
+                <span id="guide-name-2">CAN</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="modules-grid-2x2">
+        <div class="mod-card neon-orange" onclick="modulBaslat('egzersiz')">
+            <div class="mod-icon-img"><img src="images/modul-egzersiz.png" alt="Egzersiz"></div>
+            <div class="mod-info">
+                <h3>EGZERSİZ MODÜLÜ</h3>
+                <p>Vücudun uyansın, zihnin odaklansın!</p>
+            </div>
+            <div class="mod-action">AÇ</div>
+        </div>
+
+        <div class="mod-card neon-green" onclick="modulBaslat('farkindalik')">
+            <div class="mod-icon-img"><img src="images/modul-farkindalik.png" alt="Farkındalık"></div>
+            <div class="mod-info">
+                <h3>FARKINDALIK DURAĞI</h3>
+                <p>Düşün, fark et, harekete geç!</p>
+            </div>
+            <div class="mod-action">AÇ</div>
+        </div>
+
+        <div class="mod-card neon-pink" onclick="modulBaslat('iyilik')">
+            <div class="mod-icon-img"><img src="images/modul-iyilik.png" alt="İyilik"></div>
+            <div class="mod-info">
+                <h3>İYİLİK ZİNCİRİ</h3>
+                <p>İyilik bulaşıcıdır; domino etkisini başlat!</p>
+            </div>
+            <div class="mod-action">AÇ</div>
+        </div>
+
+        <div class="mod-card neon-blue" onclick="modulBaslat('oyun')">
+            <div class="mod-icon-img"><img src="images/modul-oyun.png" alt="Oyun"></div>
+            <div class="mod-info">
+                <h3>OYUN REHBERİ</h3>
+                <p>Sınıf içi fiziksel ve sosyal oyun fikirleri.</p>
+            </div>
+            <div class="mod-action">AÇ</div>
+        </div>
+    </div>
+</main>
+
+    <script src="script.js"></script>
+
+    <div class="stats-dock">
+    <div class="stat-group">
+        <div class="stat-box" title="Günlük Seri">
+            <span class="stat-emoji">🔥</span>
+            <span id="streak-count" class="stat-val">0</span>
+        </div>
+        <div class="stat-box" title="Toplam Yıldız">
+            <span class="stat-emoji">⭐</span>
+            <span id="star-total" class="stat-val">0</span>
+        </div>
+        <div class="stat-box" title="Deneyim Puanı">
+            <span class="stat-emoji">🆙</span>
+            <span id="xp-total" class="stat-val">0</span>
+        </div>
+    </div>
+
+    <div class="dock-separator"></div>
+
+    <button onclick="window.location.href='collection.html'" class="btn-collection-mini">
+        🏆 KOLEKSİYON ODASI
+    </button>
+</div>
+</body>
+</html>

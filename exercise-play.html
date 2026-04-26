@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>KIPIRCAN - Aksiyon Zamanı</title>
+    <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Montserrat:wght@400;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="exercise-page dark-mode">
+
+    <header class="top-nav">
+        <div class="nav-left">
+            <button class="back-pill-btn" onclick="window.location.href='exercise-selection.html'">← GERİ</button>
+        </div>
+        <div class="nav-center">
+            <img src="images/kipircan-logo.png" id="header-logo" alt="Logo">
+        </div>
+<div class="nav-right">
+    <div class="exercise-controls">
+        <button id="play-pause-btn" class="control-icon-btn" onclick="durdurDevamEt()">⏸️</button>
+        <button id="mute-btn" class="control-icon-btn" onclick="sesiAcKapat()">🔊</button>
+    </div>
+    
+    <div id="main-timer" class="nav-timer-box">30</div>
+</div>
+    </header>
+
+    <main class="play-stage">
+        <div class="guide-side left-guide">
+            <div class="bubble" id="left-bubble">Hazır mısınız?</div>
+            <img id="play-guide-kiz" src="" class="guide-img">
+            <span id="guide-name-left" class="guide-label">Rehber</span>
+        </div>
+
+        <div class="action-center">
+            <h2 id="move-title" class="section-title">HAREKET ADI</h2>
+            
+            <div class="visual-container neon-border-pulse">
+                <img id="main-action-gif" src="images/exercises/placeholder.gif" alt="Egzersiz Hareketi">
+                
+                <div class="timer-bar">
+                    <div id="progress"></div>
+                </div>
+            </div>
+            
+            <p id="move-desc" class="sub-title">Yükleniyor...</p>
+        </div>
+
+        <div class="guide-side right-guide">
+            <div class="bubble">Harikasınız!</div>
+            <img id="play-guide-erkek" src="" class="guide-img">
+            <span id="guide-name-right" class="guide-label">Rehber</span>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Sayfa açıldığında egzersiz motorunu çalıştırır
+        window.onload = () => {
+            const type = localStorage.getItem('active_exercise') || 'physical';
+            startInteractiveModule(type);
+        };
+    </script>
+</body>
+</html>

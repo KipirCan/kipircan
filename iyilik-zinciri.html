@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>KIPIRCAN - İyilik Zinciri</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;900&family=Righteous&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="kindness-page dark-mode">
+
+    <header class="top-nav">
+        <div class="nav-left">
+            <button class="back-pill-btn" onclick="window.location.href='modules.html'">← GERİ</button>
+        </div>
+        <div class="nav-center">
+            <img src="images/kipircan-logo.png" id="header-logo" alt="Logo">
+        </div>
+        <div class="nav-right">
+            <button class="nav-icon-btn" id="theme-toggle" onclick="toggleTheme()">☀️</button>
+            <button class="nav-icon-btn">📝</button>
+            <button class="nav-icon-btn" onclick="ayarlaraDon()">⚙️</button>
+        </div>
+    </header>
+
+    <div class="full-screen">
+        <div class="setup-box">
+            <h2 class="section-title">İYİLİK ZİNCİRİ</h2>
+            <p class="sub-title">İyilik bulaşıcıdır; bugün sınıfın için ne yapabilirsin?</p>
+            
+            <div class="module-inner-content">
+                <div class="selection-grid">
+                    <div class="action-card" onclick="modulBaslat('iyilik-gorev')">
+                        <div class="card-icon">❤️</div>
+                        <h3>GÜNÜN GÖREVİ</h3>
+                        <p>Rastgele bir arkadaşına küçük bir nezaket yap.</p>
+                        <button class="btn-go">GÖREVİ AL</button>
+                    </div>
+
+                    <div class="action-card" onclick="modulBaslat('iyilik-gunluk')">
+                        <div class="card-icon">📒</div>
+                        <h3>İYİLİK GÜNLÜĞÜ</h3>
+                        <p>Yapılan iyilikleri not et, zinciri koparma.</p>
+                        <button class="btn-go">NOT ET</button>
+                    </div>
+
+                    <div class="action-card" onclick="modulBaslat('iyilik-hedef')">
+                        <div class="card-icon">⛓️</div>
+                        <h3>HAFTALIK ZİNCİR</h3>
+                        <p>Hedefimiz: Tüm sınıfa ulaşan bir iyilik halkası.</p>
+                        <button class="btn-go">HEDEFİ GÖR</button>
+                    </div>
+
+                    <div class="action-card" onclick="modulBaslat('iyilik-kutlama')">
+                        <div class="card-icon">🥳</div>
+                        <h3>KUTLAMA ODASI</h3>
+                        <p>Başarılarımızı ve güzel hareketleri alkışla!</p>
+                        <button class="btn-go">İNCELE</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
